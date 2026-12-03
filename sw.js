@@ -1,5 +1,5 @@
 // เปลี่ยนเลขเวอร์ชันนี้ทุกครั้งที่แก้ไฟล์ในแอป เพื่อให้เครื่องผู้ใช้ดึงไฟล์ใหม่
-const CACHE='wanphra-v1';
+const CACHE='wanphra-v2';
 const FILES=['./','index.html','fonts.css','manifest.webmanifest','icons/wanphra-icon-192.png','icons/wanphra-icon-512.png','icons/wanphra-icon-maskable-512.png','icons/apple-touch-icon-180.png'].concat(
   ['400','500','600','800'].flatMap(w=>['thai','latin'].map(s=>'fonts/noto-sans-thai-'+s+'-'+w+'-normal.woff2')));
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});

@@ -23,12 +23,13 @@ body{background:#fff;color:var(--ink);font-family:'Noto Sans Thai',sans-serif;di
 .hd{background:linear-gradient(#ffc83d,#f39200);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35);text-align:center;padding:20px 0 12px;font-size:28px;font-weight:600;position:relative;border-bottom:1px solid #d17a00}
 .hd i{position:absolute;top:8px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:inset 0 2px 3px rgba(0,0,0,.35)}
 .hd i:nth-child(1){left:22%}.hd i:nth-child(2){right:22%}
-.bd{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12px}
+.bd{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px 12px 0}
 .row{display:flex;align-items:center;justify-content:center;gap:8px}
 .num{font-size:min(36vw,150px);font-weight:800;line-height:1.05;color:var(--red)}
 .row svg{width:46px;height:46px;color:var(--red);align-self:flex-end;margin-bottom:22px}
 .my{font-size:26px;font-weight:600}
-.hol{font-size:21px;font-weight:600;color:var(--or);min-height:30px}
+.hol{font-size:21px;font-weight:600;color:var(--or);line-height:1.3}
+.hol:empty{display:none}
 .k{font-size:19px;color:#666;display:flex;align-items:center;gap:6px;margin-top:4px}
 .cd{margin-top:8px;font-size:16px;color:var(--or);font-weight:600}
 .orn{padding:0 0 14px}.orn img{display:block;width:72%;margin:0 auto}
@@ -48,6 +49,17 @@ button.on{color:var(--or)}button svg{width:26px;height:26px}
 .cg .wp{color:#fff;font-weight:800;font-size:20px}
 .cg .wp u{background:linear-gradient(#ffc83d,#f39200);text-shadow:0 1px 2px rgba(0,0,0,.3)}
 .cg .td u{box-shadow:inset 0 0 0 2px #444}
+#sh{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:5}
+#sh.show{display:flex}
+.sheet{background:#fff;width:min(100vw,460px);box-sizing:border-box;border-radius:20px 20px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 24px rgba(0,0,0,.2)}
+.sheet h3{margin:0 0 4px;font-size:20px}
+.sheet p{margin:0 0 14px;color:#777;font-size:14px}
+.opt{display:flex;align-items:center;gap:10px;padding:12px;border:1.5px solid #e4e4e4;border-radius:12px;margin-bottom:8px;font-size:16px}
+.opt.sel{border-color:var(--or);background:#fff6e5}
+.opt i{width:18px;height:18px;border-radius:50%;border:2px solid #bbb;flex:none;box-sizing:border-box}
+.opt.sel i{border-color:var(--or);background:radial-gradient(var(--or) 45%,#fff 50%)}
+button.go{flex:none;width:100%;margin-top:10px;padding:14px;border-radius:14px;background:linear-gradient(#ffc83d,#f39200);color:#fff;font:inherit;font-size:18px;font-weight:600;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.res{display:none;margin-top:12px;padding:12px;border-radius:12px;background:#f6f6f6;font-size:14px;color:#444;line-height:1.55;white-space:pre-line}
 #ov{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;text-align:center}
 #ov img{max-width:80vw;max-height:70vh;border-radius:12px}
 #ov button{flex:none;background:#fff;color:var(--ink);border-radius:20px;padding:10px 22px;font:inherit}
@@ -59,9 +71,15 @@ button.on{color:var(--or)}button svg{width:26px;height:26px}
 <div class="bar">
   <button id="home" aria-label="กลับวันพระล่าสุด"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></button>
   <button id="calbtn" aria-label="ปฏิทิน"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor"/></svg></button>
+  <button id="addbtn" aria-label="เพิ่มลงปฏิทิน"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12.5V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8"/><path d="M3 10h17M8 3v4M16 3v4"/><path d="M19 15v6M16 18h6"/></svg></button>
   <button id="share" aria-label="แชร์"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg></button>
 </div>
 <div class="note">ข้อมูลวันพระ พ.ศ. 2567–2570 จาก myhora.com</div>
+<div id="sh"><div class="sheet"><h3>เพิ่มวันพระลงปฏิทิน</h3><p id="shp"></p>
+<div class="opt sel" data-m="eve"><i></i>เตือนเย็นวันก่อนวันพระ (18:00)</div>
+<div class="opt" data-m="morn"><i></i>เตือนเช้าวันพระ (06:00)</div>
+<div class="opt" data-m="both"><i></i>เตือนทั้งสองเวลา</div>
+<button class="go" id="go"></button><div class="res" id="res"></div></div></div>
 <div id="ov"><div>กดค้างที่รูปเพื่อบันทึกหรือแชร์</div><img id="oi" alt=""><button id="oc">ปิด</button></div>
 <script>
 var TH_M=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
@@ -83,7 +101,7 @@ function moon(k){var d=k===2?'<circle cx="10" cy="10" r="9" fill="#bdbdbd"/>':'<
 var stage=document.getElementById('stage'),calEl=document.getElementById('cal'),cb=document.getElementById('calbtn'),idx=homeIdx(),busy=false,calOn=false,swiped=false,cy=0,cm=0;
 function pageEl(n,cls){
   var i=info(n),p=document.createElement('div');p.className='pg '+cls;
-  p.innerHTML='<div class="hd"><i></i><i></i>'+i.wd+'</div><div class="bd"><div class="row"><div class="num">'+i.d+'</div>'+BUD+'</div><div class="my">'+i.m+' '+i.y+'</div><div class="hol">'+(i.hol||'&nbsp;')+'</div><div class="k">'+moon(i.kk)+i.k+'</div><div class="cd">'+i.cd+'</div></div><div class="orn">'+ORN+'</div>';
+  p.innerHTML='<div class="hd"><i></i><i></i>'+i.wd+'</div><div class="bd"><div class="row"><div class="num">'+i.d+'</div>'+BUD+'</div><div class="my">'+i.m+' '+i.y+'</div><div class="hol">'+(i.hol||'')+'</div><div class="k">'+moon(i.kk)+i.k+'</div><div class="cd">'+i.cd+'</div></div><div class="orn">'+ORN+'</div>';
   return p;
 }
 stage.appendChild(pageEl(idx,'cur'));
@@ -135,11 +153,46 @@ var sx=null;
 document.addEventListener('pointerdown',function(e){sx=e.clientX});
 document.addEventListener('pointerup',function(e){
   if(sx===null)return;var dx=e.clientX-sx;sx=null;
-  swiped=Math.abs(dx)>10;if(dx<-50)nav(-1);else if(dx>50)nav(1);
+  swiped=Math.abs(dx)>10;if(sh.classList.contains('show'))return;if(dx<-50)nav(-1);else if(dx>50)nav(1);
 });
 document.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')nav(-1);if(e.key==='ArrowRight')nav(1)});
 document.getElementById('home').onclick=function(){var h=homeIdx();if(calOn)showPage(h);else if(h!==idx)go(h,h>idx?1:-1)};
 document.getElementById('oc').onclick=function(){document.getElementById('ov').style.display='none'};
+var mode='eve',sh=document.getElementById('sh'),res=document.getElementById('res');
+function futureWP(){var t=todayU();return L.filter(function(e){return e.u>=t})}
+function pad(n){return (n<10?'0':'')+n}
+function ymd(e){return e.y+pad(e.m+1)+pad(e.d)}
+function foldLine(s){var enc=new TextEncoder(),out=[],cur='',n=0;for(var ch of s){var b=enc.encode(ch).length;if(n+b>(out.length?74:75)){out.push(cur);cur='';n=0}cur+=ch;n+=b}out.push(cur);return out.join('\r\n ')}
+function buildIcs(md){
+  var ev=futureWP(),w=new Date(),st=w.getUTCFullYear()+pad(w.getUTCMonth()+1)+pad(w.getUTCDate())+'T'+pad(w.getUTCHours())+pad(w.getUTCMinutes())+pad(w.getUTCSeconds())+'Z';
+  var o=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Wanphra//TH','CALSCALE:GREGORIAN','X-WR-CALNAME:วันพระ','X-WR-TIMEZONE:Asia/Bangkok'];
+  ev.forEach(function(e){
+    var i=info(L.indexOf(e)),nx=new Date(e.u+864e5),de=nx.getUTCFullYear()+pad(nx.getUTCMonth()+1)+pad(nx.getUTCDate());
+    o.push('BEGIN:VEVENT','UID:wanphra-'+ymd(e)+'@wanphra','DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+ymd(e),'DTEND;VALUE=DATE:'+de,'SUMMARY:วันพระ'+(e.h?' ('+e.h+')':''),'DESCRIPTION:'+i.k,'TRANSP:TRANSPARENT');
+    if(md!=='morn')o.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:พรุ่งนี้วันพระ','TRIGGER:-PT6H','END:VALARM');
+    if(md!=='eve')o.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:วันนี้วันพระ','TRIGGER:PT6H','END:VALARM');
+    o.push('END:VEVENT');
+  });
+  o.push('END:VCALENDAR');return o.map(foldLine).join('\r\n')+'\r\n';
+}
+function openSheet(){
+  var n=futureWP().length,l=L[L.length-1];
+  document.getElementById('shp').textContent='ข้อมูลวันพระที่เหลือ ถึง '+l.d+' '+TH_M[l.m]+' '+(l.y+543)+' รวม '+n+' วัน';
+  document.getElementById('go').textContent='เพิ่ม '+n+' วันพระลงปฏิทิน';
+  res.style.display='none';sh.classList.add('show');
+}
+document.getElementById('addbtn').onclick=openSheet;
+sh.onclick=function(e){if(e.target===sh)sh.classList.remove('show')};
+Array.prototype.forEach.call(document.querySelectorAll('.opt'),function(o){o.onclick=function(){
+  mode=o.dataset.m;Array.prototype.forEach.call(document.querySelectorAll('.opt'),function(x){x.classList.toggle('sel',x===o)});res.style.display='none';
+}});
+function saveIcs(t){try{var b=new Blob([t],{type:'text/calendar;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='wanphra-calendar.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}catch(e){}}
+document.getElementById('go').onclick=function(){
+  var ics=buildIcs(mode),f=futureWP(),e=f[0],i=info(L.indexOf(e)),kb=Math.max(1,Math.round(new Blob([ics]).size/1024));
+  var rm=mode==='eve'?'เตือน 18:00 ของวันก่อนหน้า':mode==='morn'?'เตือน 06:00 ของวันพระ':'เตือน 18:00 ของวันก่อนหน้า และ 06:00 ของวันพระ';
+  res.textContent='สร้างไฟล์ปฏิทินแล้ว: '+f.length+' วันพระ (ประมาณ '+kb+' KB)\nวันแรก: '+i.wd+' '+e.d+' '+TH_M[e.m]+' · '+i.k+'\n'+rm+'\n\nดาวน์โหลดไฟล์ wanphra-calendar.ics แล้ว เปิดไฟล์นี้เพื่อเพิ่มลงปฏิทินของเครื่อง (บน iPhone จะมีหน้าต่างให้กดเพิ่ม)';
+  res.style.display='block';saveIcs(ics);
+};
 function bud(x,ox,oy,s){
   x.save();x.translate(ox,oy);x.scale(s,s);x.fillStyle='#c8102e';
   x.beginPath();x.arc(32,17,7,0,7);x.fill();
