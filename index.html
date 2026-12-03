@@ -4,11 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>วันพระ</title>
-<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f39200">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="วันพระ">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="icons/wanphra-icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
+<link rel="stylesheet" href="fonts.css">
 <style>
 :root{--red:#c8102e;--or:#f39200;--ink:#222;--sub:#8a8a8a;--W:min(86vw,350px);--H:min(60vh,470px);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{height:100%;margin:0}
-body{background:#fff;color:var(--ink);font-family:'Sarabun','Noto Sans Thai',sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:pan-y;user-select:none;overflow:hidden}
+body{background:#fff;color:var(--ink);font-family:'Noto Sans Thai',sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:pan-y;user-select:none;overflow:hidden}
 #stage{position:relative;width:var(--W);height:var(--H);perspective:1400px}
 .pg{position:absolute;inset:0;background:#fff;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.2),0 0 0 1px rgba(0,0,0,.08);transform-origin:50% 0;backface-visibility:hidden;overflow:hidden;display:flex;flex-direction:column;transition:transform .55s cubic-bezier(.55,.05,.7,.4),opacity .55s}
 .pg.cur{z-index:2}.pg.top{z-index:3}
@@ -143,8 +151,8 @@ function bud(x,ox,oy,s){
 }
 document.getElementById('share').onclick=function(){
   var i=info(idx);
-  (document.fonts?document.fonts.load('800 100px Sarabun'):Promise.resolve()).catch(function(){}).then(function(){
-    var c=document.createElement('canvas');c.width=1080;c.height=1350;var x=c.getContext('2d'),F='Sarabun,"Noto Sans Thai",sans-serif';
+  (document.fonts?Promise.all(['500','600','800'].map(function(w){return document.fonts.load(w+' 100px "Noto Sans Thai"','วันพระ0123456789')})):Promise.resolve()).catch(function(){}).then(function(){
+    var c=document.createElement('canvas');c.width=1080;c.height=1350;var x=c.getContext('2d'),F='"Noto Sans Thai",sans-serif';
     x.fillStyle='#fff';x.fillRect(0,0,1080,1350);
     x.save();x.shadowColor='rgba(0,0,0,.25)';x.shadowBlur=40;x.shadowOffsetY=12;x.fillStyle='#fff';x.beginPath();x.roundRect(110,130,860,1090,40);x.fill();x.restore();
     x.save();x.beginPath();x.roundRect(110,130,860,1090,40);x.clip();
@@ -163,6 +171,9 @@ document.getElementById('share').onclick=function(){
     });
   });
 };
+function setBadge(){try{if(navigator.setAppBadge)navigator.setAppBadge(L[homeIdx()].d).catch(function(){})}catch(e){}}
+setBadge();document.addEventListener('visibilitychange',function(){if(!document.hidden)setBadge()});
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 </script>
 </body>
 </html>
